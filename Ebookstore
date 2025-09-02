@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EbookStore - Sua Loja de Ebooks Angola e Brasil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00a896',
+                        secondary: '#028090',
+                        accent: '#f46036',
+                        dark: '#1a1a2e',
+                        light: '#f8f9fa'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .ebook-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .ebook-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .language-selector {
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .language-selector:hover {
+            border-color: #00a896;
+            transform: scale(1.05);
+        }
+        
+        .currency-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-book text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-dark">EbookStore</h1>
+                </div>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-gray-600 hover:text-primary transition-colors">Início</a>
+                    <a href="#ebooks" class="text-gray-600 hover:text-primary transition-colors">Ebooks</a>
+                    <a href="#sobre" class="text-gray-600 hover:text-primary transition-colors">Sobre</a>
+                    <a href="#contato" class="text-gray-600 hover:text-primary transition-colors">Contato</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <select id="currencySelect" class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="BRL">BRL R$</option>
+                            <option value="AOA">AOA Kz</option>
+                        </select>
+                    </div>
+                    <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-secondary transition-colors">
+                        <i class="fas fa-shopping-cart mr-2"></i>
+                        <span id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="bg-gradient-to-r from-primary to-secondary py-20 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Descubra Conhecimento Sem Fronteiras</h2>
+                    <p class="text-xl mb-8">A maior plataforma de ebooks conectando Angola e Brasil. Compre e venda com apenas 15% de comissão.</p>
+                    <div class="flex space-x-4">
+                        <button class="bg-accent px-8 py-3 rounded-lg font-semibold hover:bg-orange-500 transition-colors">
+                            Explorar Ebooks
+                        </button>
+                        <button class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors">
+                            Tornar-se Vendedor
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7af0952f-d5dc-4ebd-9e31-f9f56cc0d363.png" alt="Ilustração moderna de uma biblioteca digital com livros flutuantes e dispositivos eletrônicos mostrando ebooks" class="rounded-2xl shadow-2xl" />
+                    <div class="absolute -bottom-4 -right-4 bg-white text-dark p-4 rounded-lg shadow-lg">
+                        <div class="text-sm font-semibold">+5.000 Ebooks</div>
+                        <div class="text-xs text-gray-600">Disponíveis agora</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Ebooks -->
+    <section id="ebooks" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-dark mb-4">Ebooks em Destaque</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Descubra os ebooks mais populares da nossa comunidade lusófona</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Ebook 1 -->
+                <div class="ebook-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/72f0c087-e720-43d4-bb48-e2aa55c00600.png" alt="Capa do ebook 'Negócios Digitais' mostrando gráficos em ascensão e elementos tecnológicos em fundo azul moderno" class="w-full h-48 object-cover" />
+                        <span class="currency-badge bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            <span class="brl-price">R$ 29,90</span>
+                            <span class="aoa-price hidden">3.500 Kz</span>
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Negócios Digitais para Iniciantes</h3>
+                        <p class="text-gray-600 mb-4">Aprenda a criar seu primeiro negócio online do zero</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-2">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/25fe36d0-4b24-476e-9591-4589f29e7d5f.png" alt="Foto do autor João Silva, homem afrodescendente com sorriso profissional" class="w-full h-full rounded-full object-cover" />
+                                </div>
+                                <span class="text-sm">João Silva</span>
+                            </div>
+                            <button class="add-to-cart bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary transition-colors" data-price-brl="29.90" data-price-aoa="3500">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ebook 2 -->
+                <div class="ebook-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6bbd1768-a0b9-4b06-a535-4b76aa75c8da.png" alt="Capa do ebook 'Culinária Angolana' com pratos tradicionais como muamba e funge em apresentação gourmet" class="w-full h-48 object-cover" />
+                        <span class="currency-badge bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            <span class="brl-price">R$ 24,90</span>
+                            <span class="aoa-price hidden">2.900 Kz</span>
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Sabores de Angola: Tradição e Sabor</h3>
+                        <p class="text-gray-600 mb-4">Receitas autênticas da culinária angolana</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-2">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ae54d313-07a7-443d-ae76-8d1137eb0985.png" alt="Foto da autora Maria Santos, mulher angolana com trajes tradicionais coloridos" class="w-full h-full rounded-full object-cover" />
+                                </div>
+                                <span class="text-sm">Maria Santos</span>
+                            </div>
+                            <button class="add-to-cart bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary transition-colors" data-price-brl="24.90" data-price-aoa="2900">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ebook 3 -->
+                <div class="ebook-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e8f0b010-42bb-49dd-be23-446713bfdbbd.png" alt="Capa do ebook 'Investimentos Inteligentes' com gráficos financeiros e moedas em fundo dourado moderno" class="w-full h-48 object-cover" />
+                        <span class="currency-badge bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            <span class="brl-price">R$ 39,90</span>
+                            <span class="aoa-price hidden">4.700 Kz</span>
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Investimentos para o Futuro</h3>
+                        <p class="text-gray-600 mb-4">Guia completo para investir no mercado angolano e brasileiro</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-2">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3345697e-2bda-4158-a6c3-30ca5d2bd4fc.png" alt="Foto do autor Carlos Oliveira, homem empresário com terno e sorriso confiante" class="w-full h-full rounded-full object-cover" />
+                                </div>
+                                <span class="text-sm">Carlos Oliveira</span>
+                            </div>
+                            <button class="add-to-cart bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary transition-colors" data-price-brl="39.90" data-price-aoa="4700">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-dark mb-4">Como Funciona</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Uma plataforma simples e transparente para autores e leitores</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="feature-icon bg-primary bg-opacity-10 text-primary mx-auto">
+                        <i class="fas fa-upload text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">1. Publique seu Ebook</h3>
+                    <p class="text-gray-600">Autores publicam seus ebooks e definem o preço</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="feature-icon bg-secondary bg-opacity-10 text-secondary mx-auto">
+                        <i class="fas fa-shopping-cart text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">2. Leitores Compram</h3>
+                    <p class="text-gray-600">Leitores compram ebooks diretamente na plataforma</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="feature-icon bg-accent bg-opacity-10 text-accent mx-auto">
+                        <i class="fas fa-money-bill-wave text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">3. Receba seu Lucro</h3>
+                    <p class="text-gray-600">Autores recebem 85% do valor, nós ficamos com apenas 15%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domain System -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-dark mb-4">Sistema de Domínios</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Oferecemos domínios personalizados para autores estabelecerem sua marca</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="border-2 border-gray-200 rounded-xl p-6 text-center hover:border-primary transition-colors">
+                    <i class="fas fa-globe text-4xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Domínio .com</h3>
+                    <p class="text-gray-600 mb-4">Domínio internacional para alcance global</p>
+                    <div class="text-2xl font-bold text-primary">R$ 49,90/ano</div>
+                </div>
+                
+                <div class="border-2 border-gray-200 rounded-xl p-6 text-center hover:border-primary transition-colors">
+                    <i class="fas fa-flag text-4xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Domínio .com.br</h3>
+                    <p class="text-gray-600 mb-4">Focado no mercado brasileiro</p>
+                    <div class="text-2xl font-bold text-primary">R$ 39,90/ano</div>
+                </div>
+                
+                <div class="border-2 border-gray-200 rounded-xl p-6 text-center hover:border-primary transition-colors">
+                    <i class="fas fa-globe-africa text-4xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Domínio .ao</h3>
+                    <p class="text-gray-600 mb-4">Para o mercado angolano</p>
+                    <div class="text-2xl font-bold text-primary">R$ 59,90/ano</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">EbookStore</h3>
+                    <p class="text-gray-400">Conectando autores e leitores através da lusofonia.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Sobre Nós</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Termos de Uso</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Suporte</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Central de Ajuda</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contato</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contato</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-envelope mr-2"></i> contato@ebookstore.com</p>
+                        <p><i class="fas fa-phone mr-2"></i> +244 923 456 789</p>
+                        <p><i class="fas fa-phone mr-2"></i> +55 11 98765-4321</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">© 2024 EbookStore. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Currency conversion and cart functionality
+        let currentCurrency = 'BRL';
+        let cartItems = [];
+        const exchangeRate = 117; // 1 BRL = 117 AOA (approximate)
+
+        // Update currency display
+        function updateCurrencyDisplay() {
+            const priceElements = document.querySelectorAll('.brl-price, .aoa-price');
+            priceElements.forEach(el => {
+                if (el.classList.contains('brl-price')) {
+                    el.style.display = currentCurrency === 'BRL' ? 'inline' : 'none';
+                } else {
+                    el.style.display = currentCurrency === 'AOA' ? 'inline' : 'none';
+                }
+            });
+        }
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const price = currentCurrency === 'BRL' ? 
+                    parseFloat(this.dataset.priceBrl) : 
+                    parseFloat(this.dataset.priceAoa);
+                
+                const item = {
+                    title: this.closest('.ebook-card').querySelector('h3').textContent,
+                    price: price,
+                    currency: currentCurrency
+                };
+                
+                cartItems.push(item);
+                updateCartCount();
+                
+                // Show success message
+                alert(`"${item.title}" adicionado ao carrinho!`);
+            });
+        });
+
+        // Update cart count
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cartItems.length;
+        }
+
+        // Currency selector
+        document.getElementById('currencySelect').addEventListener('change', function() {
+            currentCurrency = this.value;
+            updateCurrencyDisplay();
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrencyDisplay();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
+
